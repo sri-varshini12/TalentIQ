@@ -9,7 +9,7 @@ from dotenv import load_dotenv
 
 # Load API Key from .env file for security
 load_dotenv()
-os.environ["GOOGLE_API_KEY"] = "AIzaSyBVg7RFuZjZJ4J9ZLjKxByQ7UQSP_SxA2w"
+os.environ["GOOGLE_API_KEY"] = "secret api"
 
 # Initialize LLM
 llm = ChatGoogleGenerativeAI(model="gemini-2.5-flash-lite", temperature=0)
