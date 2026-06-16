@@ -1,0 +1,71 @@
+body {
+    background-color: #0d1117;
+    color: #c9d1d9;
+    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif;
+    margin: 0;
+    padding: 20px;
+}
+
+.container {
+    max-width: 800px;
+    margin: 0 auto;
+    padding: 40px;
+    background: #161b22;
+    border: 1px solid #30363d;
+    border-radius: 6px;
+}
+
+h1 { color: #f0f6fc; text-align: center; }
+.subtitle { text-align: center; color: #8b949e; margin-bottom: 30px; }
+
+/* Form Elements */
+.form-group { margin-bottom: 20px; }
+label { display: block; margin-bottom: 8px; font-weight: 600; color: #f0f6fc; }
+textarea, select, input {
+    width: 100%;
+    padding: 10px;
+    background: #0d1117;
+    border: 1px solid #30363d;
+    color: #c9d1d9;
+    border-radius: 6px;
+    box-sizing: border-box;
+}
+button {
+    width: 100%;
+    padding: 15px;
+    background-color: #238636;
+    color: white;
+    border: none;
+    border-radius: 6px;
+    font-size: 16px;
+    cursor: pointer;
+    font-weight: bold;
+}
+button:hover { background-color: #2ea043; }
+
+/* Results */
+.score-card {
+    text-align: center;
+    padding: 20px;
+    border-radius: 6px;
+    margin-bottom: 30px;
+    color: #0d1117;
+}
+.big-number { font-size: 64px; font-weight: 800; }
+
+/* Dynamic Scoring Colors */
+.elite { background-color: #a371f7; /* Purple */ }
+.engineer { background-color: #2ea043; /* Green */ }
+.competent { background-color: #e3b341; /* Yellow */ }
+.script-kitty { background-color: #f85149; /* Red */ }
+
+.section {
+    background: #21262d;
+    padding: 20px;
+    margin-bottom: 20px;
+    border-radius: 6px;
+    border: 1px solid #30363d;
+}
+.grid { display: grid; grid-template-columns: 1fr 1fr; gap: 20px; }
+.critique p { line-height: 1.6; white-space: pre-wrap; }
+.back-link { display: block; margin-bottom: 20px; color: #58a6ff; text-decoration: none; }

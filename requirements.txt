@@ -1,0 +1,6 @@
+flask
+langchain-google-genai
+langchain-core
+pydantic
+pypdf
+python-dotenv

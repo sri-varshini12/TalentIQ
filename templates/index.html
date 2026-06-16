@@ -1,0 +1,145 @@
+<!DOCTYPE html>
+<html lang="en" class="dark">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>TalentIQ | AI Resume Screener</title>
+    <!-- Tailwind CSS CDN -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- Custom Tailwind Configuration for Dark Theme -->
+    <script>
+        tailwind.config = {
+            darkMode: 'class',
+            theme: {
+                extend: {
+                    colors: {
+                        darkbg: '#0f172a',
+                        cardbg: '#1e293b',
+                        brandblue: '#3b82f6',
+                        brandaccent: '#60a5fa',
+                    },
+                    fontFamily: {
+                        sans: ['Inter', 'ui-sans-serif', 'system-ui', '-apple-system', 'BlinkMacSystemFont', 'Segoe UI', 'Roboto', 'Helvetica Neue', 'Arial', 'sans-serif'],
+                    }
+                }
+            }
+        }
+    </script>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <style>
+        body { font-family: 'Inter', sans-serif; }
+        .glass-panel {
+            background: rgba(30, 41, 59, 0.7);
+            backdrop-filter: blur(12px);
+            -webkit-backdrop-filter: blur(12px);
+            border: 1px solid rgba(255, 255, 255, 0.05);
+        }
+        .file-upload-wrapper:hover {
+            border-color: #3b82f6;
+            background: rgba(59, 130, 246, 0.05);
+        }
+    </style>
+</head>
+<body class="bg-darkbg text-slate-200 min-h-screen flex flex-col items-center justify-center p-6 relative overflow-hidden">
+    
+    <!-- Background Gradient Orbs -->
+    <div class="absolute top-[-10%] left-[-10%] w-96 h-96 bg-blue-600 rounded-full mix-blend-multiply filter blur-[128px] opacity-20 animate-pulse"></div>
+    <div class="absolute bottom-[-10%] right-[-10%] w-96 h-96 bg-purple-600 rounded-full mix-blend-multiply filter blur-[128px] opacity-20 animate-pulse" style="animation-delay: 2s;"></div>
+
+    <div class="w-full max-w-2xl z-10">
+        <!-- Header -->
+        <div class="text-center mb-10">
+            <h1 class="text-4xl md:text-5xl font-extrabold text-white tracking-tight mb-3">
+                Talent<span class="text-transparent bg-clip-text bg-gradient-to-r from-blue-400 to-purple-500">IQ</span>
+            </h1>
+            <p class="text-slate-400 text-lg font-medium">Next-Generation AI Candidate Verification & Scoring</p>
+        </div>
+
+        {% with messages = get_flashed_messages() %}
+            {% if messages %}
+                <div class="bg-red-500/10 border border-red-500/50 text-red-400 px-4 py-3 rounded-lg flex items-center mb-6 shadow-sm">
+                    <svg class="w-5 h-5 mr-2" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 8v4m0 4h.01M21 12a9 9 0 11-18 0 9 9 0 0118 0z"></path></svg>
+                    <span>{{ messages[0] }}</span>
+                </div>
+            {% endif %}
+        {% endwith %}
+
+        <!-- Main Form Card -->
+        <form method="POST" enctype="multipart/form-data" class="glass-panel p-8 rounded-2xl shadow-2xl transition-all duration-300 hover:shadow-brandblue/10">
+            
+            <div class="space-y-6">
+                <!-- Job Category -->
+                <div>
+                    <label class="block text-sm font-semibold text-slate-300 mb-2 uppercase tracking-wide">Job Category</label>
+                    <div class="relative">
+                        <select name="job_category" class="w-full bg-slate-800/50 border border-slate-600 text-white text-sm rounded-lg focus:ring-brandblue focus:border-brandblue block p-3 appearance-none transition-colors">
+                            <option value="General">General Engineering</option>
+                            <option value="Data Science">Data Science / ML</option>
+                            <option value="Web Development">Web Development</option>
+                            <option value="Java Developer">Java Developer</option>
+                            <option value="Product Management">Product Management</option>
+                            <option value="HR">Human Resources</option>
+                            <option value="Sales">Sales & Revenue</option>
+                        </select>
+                        <div class="pointer-events-none absolute inset-y-0 right-0 flex items-center px-4 text-slate-400">
+                            <svg class="fill-current h-4 w-4" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 20 20"><path d="M5.293 7.293a1 1 0 011.414 0L10 10.586l3.293-3.293a1 1 0 111.414 1.414l-4 4a1 1 0 01-1.414 0l-4-4a1 1 0 010-1.414z"/></svg>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Job Description -->
+                <div>
+                    <label class="block text-sm font-semibold text-slate-300 mb-2 uppercase tracking-wide">Target Job Description</label>
+                    <textarea name="job_description" rows="5" placeholder="Paste the exact skills, requirements, and responsibilities..." required class="w-full bg-slate-800/50 border border-slate-600 text-white text-sm rounded-lg focus:ring-brandblue focus:border-brandblue block p-3 placeholder-slate-500 transition-colors resize-y"></textarea>
+                </div>
+
+                <!-- File Upload -->
+                <div>
+                    <label class="block text-sm font-semibold text-slate-300 mb-2 uppercase tracking-wide">Candidate Resumes (PDF)</label>
+                    <div class="file-upload-wrapper w-full relative border-2 border-dashed border-slate-600 rounded-xl p-8 text-center cursor-pointer transition-all duration-200">
+                        <input type="file" name="resume" accept=".pdf" multiple required class="absolute inset-0 w-full h-full opacity-0 cursor-pointer z-10">
+                        <div class="space-y-3">
+                            <div class="flex justify-center">
+                                <span class="p-3 rounded-full bg-slate-800 text-brandblue">
+                                    <svg class="w-8 h-8" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M7 16a4 4 0 01-.88-7.903A5 5 0 1115.9 6L16 6a5 5 0 011 9.9M15 13l-3-3m0 0l-3 3m3-3v12"></path></svg>
+                                </span>
+                            </div>
+                            <div class="text-slate-300">
+                                <span class="font-semibold text-brandaccent">Click to upload</span> or drag and drop
+                            </div>
+                            <p class="text-xs text-slate-500">Accepts multiple .PDF files</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Submit Button -->
+            <button type="submit" class="mt-8 w-full text-white bg-gradient-to-r from-blue-600 to-purple-600 hover:from-blue-500 hover:to-purple-500 focus:ring-4 focus:outline-none focus:ring-blue-800 font-bold rounded-xl text-lg px-5 py-4 text-center shadow-lg shadow-blue-900/50 transition-all duration-300 transform hover:-translate-y-1">
+                <span class="flex items-center justify-center">
+                    <svg class="w-5 h-5 mr-2 animate-pulse" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M13 10V3L4 14h7v7l9-11h-7z"></path></svg>
+                    Run AI Verification
+                </span>
+            </button>
+        </form>
+        
+        <!-- Trust Indicators -->
+        <div class="mt-8 flex justify-center space-x-6 text-slate-500 text-sm font-medium">
+            <div class="flex items-center"><svg class="w-4 h-4 mr-1.5 text-green-500" fill="currentColor" viewBox="0 0 20 20"><path fill-rule="evenodd" d="M10 18a8 8 0 100-16 8 8 0 000 16zm3.707-9.293a1 1 0 00-1.414-1.414L9 10.586 7.707 9.293a1 1 0 00-1.414 1.414l2 2a1 1 0 001.414 0l4-4z" clip-rule="evenodd"></path></svg>Timeline Fraud Checks</div>
+            <div class="flex items-center"><svg class="w-4 h-4 mr-1.5 text-blue-500" fill="currentColor" viewBox="0 0 20 20"><path fill-rule="evenodd" d="M10 18a8 8 0 100-16 8 8 0 000 16zm3.707-9.293a1 1 0 00-1.414-1.414L9 10.586 7.707 9.293a1 1 0 00-1.414 1.414l2 2a1 1 0 001.414 0l4-4z" clip-rule="evenodd"></path></svg>Skill Consistency Validation</div>
+        </div>
+    </div>
+
+    <!-- Script to show selected files -->
+    <script>
+        const fileInput = document.querySelector('input[type="file"]');
+        const fileText = document.querySelector('.file-upload-wrapper .text-slate-300');
+        fileInput.addEventListener('change', (e) => {
+            if(e.target.files.length > 0) {
+                fileText.innerHTML = `<span class="font-semibold text-brandaccent">${e.target.files.length} file(s) selected</span>`;
+            } else {
+                fileText.innerHTML = `<span class="font-semibold text-brandaccent">Click to upload</span> or drag and drop`;
+            }
+        });
+    </script>
+</body>
+</html>
